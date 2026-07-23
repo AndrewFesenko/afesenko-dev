@@ -174,13 +174,12 @@ export const OFF_THE_CLOCK = [
 
 export const RESUME_PATH = "/Andrew_Fesenko_Resume.pdf";
 
-// switch href to v1.afesenko.com after the domain moves to vercel
 export const ARCHIVE = [
   {
     version: "V1",
     years: "2025 — 2026",
     tech: "REACT · VITE · THREE.JS · GSAP",
     img: "/archive/v1.jpg",
-    href: "https://www.afesenko.com",
+    href: "https://v1.afesenko.com",
   },
 ];
