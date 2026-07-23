@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050507;
+  --surface: #0c0c10;
+  --surface-2: #101018;
+  --line: #1a1a22;
+  --line-bright: #26262f;
+  --text: #e8e8ec;
+  --muted: #8a8a96;
+  --faint: #55555f;
+  --accent: #7c86ff;
+  --accent-dim: rgba(124, 134, 255, 0.14);
+  --accent-line: rgba(124, 134, 255, 0.35);
+  /* boot status only */
+  --boot-ok: #5bd98a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-bright: var(--line-bright);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-line: var(--accent-line);
+  --color-boot-ok: var(--boot-ok);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* keyboard focus only */
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* hide scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
