@@ -20,8 +20,9 @@ export function Contact() {
           Let&apos;s build something.
         </h2>
         <p className="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-          Open to embedded, hardware, and AI systems roles — or just a good
-          conversation about robots, chips, and what to build next.
+          Open to embedded, hardware, and systems engineering roles — from ASIC
+          and board design to NPI and manufacturing. Or just a good conversation
+          about robots, chips, and what to build next.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a
