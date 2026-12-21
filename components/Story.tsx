@@ -4,37 +4,54 @@ import StatusTag from "./StatusTag";
 
 type Props = {
 	id: string;
-	n: string;
-	title: string;
-	org: string;
-	meta: { k: string; v: string }[];
+	op: string;
+	when: string;
+	goal: string;
+	decision: string;
+	tags: string[];
 	status: Status;
 	statusLabel?: string;
 	link?: { href: string; label: string };
-	figure: ReactNode;
+	next: { op: string; label: string; href: string };
+	figure?: ReactNode;
 	children: ReactNode;
 };
 
-export default function Story({ id, n, title, org, meta, status, statusLabel, link, figure, children }: Props) {
+function ArrowDown() {
 	return (
-		<article id={id} className="grid gap-x-12 gap-y-8 border-t rule pt-12 lg:grid-cols-12 sm:pt-16">
+		<svg aria-hidden width="12" height="12" viewBox="0 0 12 12" className="shrink-0">
+			<path d="M6 2v7M3 6.5 6 9.5l3-3" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+		</svg>
+	);
+}
+
+export default function Story({ id, op, when, goal, decision, tags, status, statusLabel, link, next, figure, children }: Props) {
+	return (
+		<article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 grid gap-x-12 gap-y-8 border-t rule pt-10 sm:pt-14 lg:grid-cols-12">
 			<header className="lg:sticky lg:top-8 lg:col-span-4 lg:self-start">
-				<p className="font-mono text-[12px] text-ink-3 tabular-nums">{n}</p>
-				<h3 className="mt-3 font-serif text-[32px] leading-[1.15] tracking-[-0.01em]">{title}</h3>
-				<p className="mt-3 text-ink-2">{org}</p>
-				<div className="mt-5">
-					<StatusTag status={status} label={statusLabel} />
+				<div className="flex items-baseline justify-between gap-4 font-mono text-[12px] text-ink-3">
+					<span className="[font-variant-numeric:slashed-zero]">Op {op}</span>
+					<span>{when}</span>
 				</div>
-				<dl className="mt-6 grid gap-3">
-					{meta.map((m) => (
-						<div key={m.k}>
-							<dt className="font-mono text-[12px] text-ink-3">{m.k}</dt>
-							<dd className="mt-0.5 text-[16px] leading-6">{m.v}</dd>
-						</div>
+				<h3 id={`${id}-title`} className="mt-4 font-serif text-[32px] leading-[1.15] tracking-[-0.01em]">
+					{goal}
+				</h3>
+				<div className="mt-5 border-l-2 border-tag pl-4">
+					<p className="font-mono text-[12px] text-ink-3">Key decision</p>
+					<p className="mt-1 leading-6">{decision}</p>
+				</div>
+				<ul className="mt-6 flex flex-wrap gap-2" aria-label="Context">
+					<li>
+						<StatusTag status={status} label={statusLabel} />
+					</li>
+					{tags.map((t) => (
+						<li key={t} className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">
+							{t}
+						</li>
 					))}
-				</dl>
+				</ul>
 				{link && (
-					<a href={link.href} target="_blank" rel="noreferrer" className="link mt-6 inline-flex min-h-11 items-center text-[16px]">
+					<a href={link.href} target="_blank" rel="noreferrer" className="link mt-5 inline-flex min-h-11 items-center">
 						{link.label}
 					</a>
 				)}
@@ -42,6 +59,20 @@ export default function Story({ id, n, title, org, meta, status, statusLabel, li
 			<div className="grid gap-8 lg:col-span-8">
 				<div className="grid max-w-[66ch] gap-6">{children}</div>
 				{figure}
+				<a
+					href={next.href}
+					className="group flex min-h-11 items-center justify-between gap-4 rounded-[10px] px-4 py-3 transition-colors duration-150 hairline hover:bg-card"
+				>
+					<span className="whitespace-nowrap font-mono text-[12px] text-ink-3">
+						<span className="sm:hidden">Next</span>
+						<span className="hidden sm:inline">Carried into</span>
+					</span>
+					<span className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap text-ink-2 group-hover:text-ink">
+						<span className="font-mono text-[12px] text-ink-3 [font-variant-numeric:slashed-zero]">Op {next.op}</span>
+						{next.label}
+						<ArrowDown />
+					</span>
+				</a>
 			</div>
 		</article>
 	);
@@ -51,7 +82,7 @@ export function Beat({ label, children }: { label: string; children: ReactNode }
 	return (
 		<section>
 			<h4 className="font-mono text-[12px] text-ink-3">{label}</h4>
-			<div className="mt-2 grid gap-4 text-[16px] leading-[1.6] text-ink">{children}</div>
+			<div className="mt-2 grid gap-4 leading-[1.6]">{children}</div>
 		</section>
 	);
 }

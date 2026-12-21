@@ -7,26 +7,19 @@ export const LINKS = {
 
 export type Status = "done" | "ongoing" | "in progress" | "starting" | "scheduled" | "open";
 
-export const TRAVELER: { op: string; station: string; detail: string; status: Status }[] = [
+export const TRAVELER: { op: string; station: string; detail: string; status: Status; href?: string }[] = [
 	{ op: "10", station: "Palm Beach State College", detail: "Web dev, then app support", status: "done" },
 	{ op: "20", station: "UF GLaDE Lab", detail: "VR research", status: "ongoing" },
-	{ op: "30", station: "Motorola Solutions", detail: "NPI prototype builds", status: "done" },
-	{ op: "40", station: "Lockheed Martin IPPD", detail: "Team lead, FLASH", status: "in progress" },
-	{ op: "50", station: "Sentry Operations", detail: "UAS test engineer", status: "starting" },
-	{ op: "60", station: "University of Florida", detail: "B.S. Computer Engineering", status: "scheduled" },
-	{ op: "70", station: "Next station", detail: "Product or program role", status: "open" },
+	{ op: "30", station: "First PCB", detail: "Self-balancing cube", status: "done", href: "#cube" },
+	{ op: "40", station: "Motorola Solutions", detail: "NPI prototype builds", status: "done", href: "#motorola" },
+	{ op: "50", station: "Lockheed Martin IPPD", detail: "Team lead, FLASH", status: "in progress", href: "#flash" },
+	{ op: "60", station: "Sentry Operations", detail: "UAS Software & Test Engineer", status: "starting", href: "#sentry" },
+	{ op: "70", station: "GW Jets", detail: "Web developer, contract", status: "ongoing" },
+	{ op: "80", station: "University of Florida", detail: "B.S. Computer Engineering", status: "scheduled" },
+	{ op: "90", station: "Next station", detail: "Product or program role", status: "open", href: "#contact" },
 ];
 
-export const NOW = {
-	org: "Sentry Operations",
-	role: "UAS Software and Test Engineer",
-	since: "Dec 2026",
-	body: [
-		"I just joined Sentry Operations, a Florida drone and edge vision startup. I’ll be leading test events and demonstrations for Gambit, building its software-in-the-loop simulation from the ground up, and helping develop new capabilities.",
-		"I haven’t run an event yet, so the log below is empty on purpose. It fills in when there’s something real to write down.",
-	],
-	log: ["Test event 01", "SITL simulation, first flight", "Demo 01"],
-};
+export const FIELD_LOG = ["Test event 01", "Gambit SITL simulation, first run", "Demo 01"];
 
 export type Project = {
 	name: string;
@@ -71,7 +64,7 @@ export const OTHER_WORK: Project[] = [
 ];
 
 export const EXPERIENCE: { org: string; role: string; dates: string }[] = [
-	{ org: "Sentry Operations", role: "UAS Software and Test Engineer, contract", dates: "Dec 2026 – now" },
+	{ org: "Sentry Operations", role: "UAS Software & Test Engineer, contract", dates: "Dec 2026 – now" },
 	{ org: "Global Wings (GW Jets)", role: "Web Developer, contract", dates: "Dec 2026 – now" },
 	{ org: "Lockheed Martin, UF IPPD", role: "Team Lead, AI-assisted chip design", dates: "Aug 2026 – now" },
 	{ org: "Motorola Solutions", role: "NPI Engineering Intern", dates: "Jun – Aug 2026" },
