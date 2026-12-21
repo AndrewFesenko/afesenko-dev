@@ -12,7 +12,7 @@ export const TRAVELER: { op: string; station: string; detail: string; status: St
 	{ op: "20", station: "UF GLaDE Lab", detail: "VR research", status: "ongoing" },
 	{ op: "30", station: "First PCB", detail: "Self-balancing cube", status: "done", href: "#cube" },
 	{ op: "40", station: "Motorola Solutions", detail: "NPI prototype builds", status: "done", href: "#motorola" },
-	{ op: "50", station: "Lockheed Martin IPPD", detail: "Team lead, FLASH", status: "in progress", href: "#flash" },
+	{ op: "50", station: "UF IPPD, FLASH", detail: "Team lead, Lockheed sponsor", status: "in progress", href: "#flash" },
 	{ op: "60", station: "GW Jets", detail: "Web developer, contract", status: "ongoing" },
 	{ op: "70", station: "Sentry Operations", detail: "UAS Software & Test Engineer", status: "ongoing", href: "#sentry" },
 	{ op: "80", station: "University of Florida", detail: "B.S. Computer Engineering", status: "scheduled" },
@@ -156,7 +156,7 @@ export const OTHER_WORK: Project[] = [
 export const EXPERIENCE: { org: string; role: string; dates: string }[] = [
 	{ org: "Sentry Operations", role: "UAS Software & Test Engineer, contract", dates: "Dec 2026 – now" },
 	{ org: "Global Wings (GW Jets)", role: "Web Developer, contract", dates: "Dec 2026 – now" },
-	{ org: "Lockheed Martin, UF IPPD", role: "Team Lead, AI-assisted chip design", dates: "Aug 2026 – now" },
+	{ org: "UF IPPD, sponsored by Lockheed Martin", role: "Team Lead, AI-assisted chip design", dates: "Aug 2026 – now" },
 	{ org: "Motorola Solutions", role: "NPI Engineering Intern", dates: "Jun – Aug 2026" },
 	{ org: "UF GLaDE Lab", role: "Undergraduate Researcher", dates: "Feb 2025 – now" },
 	{ org: "Palm Beach State College", role: "Application Support Specialist", dates: "Aug 2025 – May 2026" },
@@ -171,7 +171,7 @@ export const EDUCATION = {
 };
 
 export const PHOTOS = [
-	{ src: "/photos/welding.jpg", alt: "Welding an aluminum frame in a garage shop, sparks flying", caption: "Welding with my dad, years ago", w: 900, h: 1344 },
+	{ src: "/photos/welding.jpg", alt: "Welding an aluminum frame in a garage shop, sparks flying", caption: "Welding with my dad", w: 900, h: 1344 },
 	{ src: "/photos/pc-build.jpg", alt: "Inside a PC with an MSI GeForce RTX card and liquid cooler", caption: "The PC I built", w: 900, h: 1200 },
 	{ src: "/photos/dog.jpg", alt: "A beagle smiling at the camera on a brick patio", caption: "My dog", w: 900, h: 1200 },
 ];

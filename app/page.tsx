@@ -58,7 +58,7 @@ export default function Home() {
 							I build hardware and the software around it, and I like owning the whole problem.
 						</h1>
 						<p className="enter mt-6 max-w-[36rem] text-[20px] leading-[1.5] text-ink-2" style={{ "--i": 2 } as React.CSSProperties}>
-							This site follows one thread: my first PCB, prototype radio builds at Motorola, leading a six-person chip design team for Lockheed Martin, and now a drone test role at Sentry. Each step changed how I work, and together they point toward product and program roles where I own the work end to end.
+							This site follows one thread: my first PCB, prototype radio builds at Motorola, leading a six-person senior design team sponsored by Lockheed Martin, and now a drone test role at Sentry. Each step changed how I work, and together they point toward product and program roles where I own the work end to end.
 						</p>
 						<div className="enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--i": 3 } as React.CSSProperties}>
 							<a
@@ -389,7 +389,14 @@ export default function Home() {
 								I got into engineering through my dad. He did metal work, and growing up next to him I learned to weld and use power tools, and found out how much I love building things with my hands. That turned into projects of my own: the PC I built, a car we modified together, and eventually my first PCB.
 							</p>
 							<p>My interest in management came from my mom. Over time I noticed the part I enjoy most is the work around the engineering: deciding what to build, getting a team lined up behind it, and running the test day. What I want next is a role that uses both sides: enough technical depth to know what I’m asking engineers for, and owning the work end to end, from the first idea to the day it ships.</p>
-							<p className="text-ink-2">Outside of work: climbing, running, the gym, PC games and my dog.</p>
+							<div className="grid gap-3">
+								<p className="text-ink-2">
+									Outside of work: climbing, running, the gym, PC games and my dog. I also love to travel: going somewhere I’ve never been, trying the food and doing whatever people there do for fun.
+								</p>
+								<div>
+									<StatusTag status="scheduled" label="Next trip abroad: soon" />
+								</div>
+							</div>
 						</div>
 					</div>
 					<ul className="grid grid-cols-3 gap-3 self-start sm:gap-4 lg:col-span-7 lg:pt-20">
