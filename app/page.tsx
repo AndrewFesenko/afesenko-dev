@@ -394,7 +394,7 @@ export default function Home() {
 									Outside of work: climbing, running, the gym, PC games and my dog. I also love to travel: going somewhere I’ve never been, trying the food and doing whatever people there do for fun.
 								</p>
 								<div>
-									<StatusTag status="scheduled" label="Next trip abroad: soon" />
+									<StatusTag status="scheduled" label="Next trip abroad: booked" />
 								</div>
 							</div>
 						</div>
