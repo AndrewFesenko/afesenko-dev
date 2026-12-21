@@ -22,6 +22,7 @@ export const TRAVELER: { op: string; station: string; detail: string; status: St
 export const FIELD_LOG = ["Test event 01", "Gambit SITL simulation, first run", "Demo 01"];
 
 export type Project = {
+	group: "Hardware and systems" | "Software and AI";
 	name: string;
 	line: string;
 	kind: string;
@@ -30,40 +31,61 @@ export type Project = {
 
 export const OTHER_WORK: Project[] = [
 	{
+		group: "Hardware and systems",
 		name: "Aegis",
 		kind: "Hackathon",
 		line: "PPE access control. A YOLO model checks safety gear at the door and an ESP32 handles RFID and PIN. I owned the embedded side. Best First Hack at SwampHacks XI.",
 		href: "https://github.com/AndrewFesenko/Aegis",
 	},
 	{
-		name: "GatorChef",
-		kind: "Team of 5",
-		line: "Scan a grocery receipt, get meals you can cook from what you already own. Receipt text is matched to real ingredients first, an LLM is only asked when that fails, and its answer still has to match a real ingredient before it reaches your pantry.",
-		href: "https://github.com/AndrewFesenko/GatorChef",
-	},
-	{
+		group: "Hardware and systems",
 		name: "Convolution accelerator on a KV260",
 		kind: "Coursework",
 		line: "A DRAM DMA interface and a 1-D convolution accelerator, built with a partner. I handled the Vivado side: IP integration, simulation, bitstream and board runs.",
 	},
 	{
+		group: "Hardware and systems",
 		name: "SHA-256 system on chip",
 		kind: "Coursework",
 		line: "A MicroBlaze system on a Spartan-7 with a custom SHA-256 accelerator over DMA, running PetaLinux.",
 	},
 	{
+		group: "Hardware and systems",
 		name: "City pathfinding",
 		kind: "Team of 3",
 		line: "Dijkstra and A* in C++ over 100,000+ real Los Angeles intersections, with traffic multipliers and road closures to see how the best route changes.",
 		href: "https://github.com/AndrewFesenko/City-Pathfinding",
 	},
 	{
+		group: "Software and AI",
+		name: "GatorChef",
+		kind: "Team of 5",
+		line: "Scan a grocery receipt, get meals you can cook from what you already own. Receipt text is matched to real ingredients first, an LLM is only asked when that fails, and its answer still has to match a real ingredient before it reaches your pantry.",
+		href: "https://github.com/AndrewFesenko/GatorChef",
+	},
+	{
+		group: "Software and AI",
+		name: "EchoHire",
+		kind: "Personal",
+		line: "A mock interview you talk to. A voice agent runs role-specific technical and behavioral questions, then Gemini writes structured feedback and tracks how you improve.",
+		href: "https://github.com/AndrewFesenko/ai_mock_interview",
+	},
+	{
+		group: "Software and AI",
+		name: "Black Clover NLP",
+		kind: "Personal",
+		line: "Scrapes an entire anime’s dialogue, maps its character network and themes, and lets you chat with a character through a Llama 3.1 8B model I fine-tuned and published on Hugging Face.",
+		href: "https://github.com/AndrewFesenko/black_clover_nlp",
+	},
+	{
+		group: "Software and AI",
 		name: "Basketball analytics",
 		kind: "Personal",
 		line: "Started after UF won the 2025 national title. YOLO tracks players and the ball, teams are assigned by jersey color, and every possession is mapped onto a top-down court.",
 		href: "https://github.com/AndrewFesenko/ai-basketball-analytics",
 	},
 	{
+		group: "Software and AI",
 		name: "GW Jets aircraft tools",
 		kind: "Client work",
 		line: "For a private jet brokerage: a cabin comparison tool that draws floor plans from cabin dimensions, an aircraft comparison covering about 150 aircraft, and a fix for contact forms that had quietly stopped arriving.",

@@ -143,7 +143,7 @@ export default function Home() {
 								op="40"
 								when="Summer 2026"
 								goal="Learning how a product gets from design to production"
-								decision="Raise manufacturability problems with design engineers in product reviews, instead of reworking the same defect build after build."
+								decision="Replace the camera line’s manual serial scanning and per-unit setup with a fixture that runs each bay on its own."
 								tags={["Internship", "Manufacturing", "Cross-functional"]}
 								status="done"
 								statusLabel="complete"
@@ -157,7 +157,7 @@ export default function Home() {
 								</Beat>
 								<Beat label="What I did">
 									<p>
-										I worked five build cycles across eight board types: 5G mobile radios, handheld radios and control heads. I ran build setup and board review for the control head assemblies myself, from bring-up and fault isolation to rework. When defects repeated build over build, I traced them through inspection data, tuned the Fuji Flexa and SPI programs, and took design-for-manufacturability feedback to the design engineers.
+										I worked five build cycles across eight board types: 5G mobile radios, handheld radios and control heads. I ran build setup and board review for the control head assemblies myself, from bring-up and fault isolation to rework. When defects repeated build over build, I traced them through inspection data, tuned the Fuji Flexa and SPI programs, and shared design-for-manufacturability feedback with design engineering in product reviews.
 									</p>
 									<p>
 										For the camera line, I designed a multi-bay test fixture in PTC Creo, with a shielded enclosure, a solenoid guard lock and a status light tower per bay, then wrote its control software: an NI USB-6501 DAQ driving the relays, a state machine for each bay, and a Flask and React dashboard.
@@ -168,7 +168,7 @@ export default function Home() {
 								</Beat>
 								<Beat label="What I took from it">
 									<p>
-										Most of the problems I chased weren’t hard engineering. They were things one team knew and another didn’t: a placement issue the design engineers hadn’t seen, a setup step operators had to remember by hand. Getting that information to the right people fixed more than any single repair, and it’s why I wanted to lead the work next.
+										My favorite part was knowing these radios end up with police officers and soldiers, where they can help save lives. Close behind it was working next to so many design, RF and test engineers, and the program, product and project managers who kept every build moving, and watching a board go from idea to prototype to final prototype. Seeing how those managers carried a product forward is a big part of why I wanted to lead work next.
 									</p>
 								</Beat>
 							</Story>
@@ -249,34 +249,41 @@ export default function Home() {
 						<h2 id="more" className={h2}>
 							Other work
 						</h2>
-						<p className="font-mono text-[12px] text-ink-3">Hackathon, team, coursework, personal and client work</p>
+						<p className="font-mono text-[12px] text-ink-3">Hackathons, coursework, team, personal and client projects</p>
 					</div>
-					<ul className="mt-8 border-b rule">
-						{OTHER_WORK.map((p) => {
-							const body = (
-								<>
-									<span className="font-medium sm:col-span-4">{p.name}</span>
-									<span className="leading-[1.6] text-ink-2 sm:col-span-6">{p.line}</span>
-									<span className="inline-flex items-center gap-1.5 self-start font-mono text-[12px] leading-6 text-ink-3 sm:col-span-2 sm:justify-end">
-										{p.kind}
-										{p.href && <ExternalIcon />}
-									</span>
-								</>
-							);
-							const row = "grid gap-1 py-5 sm:grid-cols-12 sm:gap-6";
-							return (
-								<li key={p.name} className="border-t rule">
-									{p.href ? (
-										<a href={p.href} target="_blank" rel="noreferrer" className={`${row} -mx-3 rounded-[8px] px-3 transition-colors duration-150 hover:bg-raised/60`}>
-											{body}
-										</a>
-									) : (
-										<div className={row}>{body}</div>
-									)}
-								</li>
-							);
-						})}
-					</ul>
+					<div className="mt-8 grid gap-12">
+						{(["Hardware and systems", "Software and AI"] as const).map((group) => (
+							<div key={group}>
+								<h3 className="font-mono text-[12px] text-ink-3">{group}</h3>
+								<ul className="mt-3 border-b rule">
+									{OTHER_WORK.filter((p) => p.group === group).map((p) => {
+										const body = (
+											<>
+												<span className="font-medium sm:col-span-4">{p.name}</span>
+												<span className="leading-[1.6] text-ink-2 sm:col-span-6">{p.line}</span>
+												<span className="inline-flex items-center gap-1.5 self-start font-mono text-[12px] leading-6 text-ink-3 sm:col-span-2 sm:justify-end">
+													{p.kind}
+													{p.href && <ExternalIcon />}
+												</span>
+											</>
+										);
+										const row = "grid gap-1 py-5 sm:grid-cols-12 sm:gap-6";
+										return (
+											<li key={p.name} className="border-t rule">
+												{p.href ? (
+													<a href={p.href} target="_blank" rel="noreferrer" className={`${row} -mx-3 rounded-[8px] px-3 transition-colors duration-150 hover:bg-raised/60`}>
+														{body}
+													</a>
+												) : (
+													<div className={row}>{body}</div>
+												)}
+											</li>
+										);
+									})}
+								</ul>
+							</div>
+						))}
+					</div>
 				</section>
 
 				<section aria-labelledby="experience" className={`${wrap} grid gap-x-12 gap-y-8 pt-24 sm:pt-32 lg:grid-cols-12`}>
