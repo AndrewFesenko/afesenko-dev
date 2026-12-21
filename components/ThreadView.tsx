@@ -33,6 +33,7 @@ function ArrowDown() {
 
 export default function ThreadView({ stories, children }: { stories: StoryMeta[]; children: ReactNode }) {
 	const [view, setView] = useState<View>("stories");
+	const [active, setActive] = useState(stories[0].id);
 
 	function openStory(id: string) {
 		flushSync(() => setView("stories"));
@@ -62,6 +63,22 @@ export default function ThreadView({ stories, children }: { stories: StoryMeta[]
 		return () => document.removeEventListener("click", onClick);
 	}, [view, stories]);
 
+	useEffect(() => {
+		if (view !== "stories") return;
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+			},
+			{ rootMargin: "-45% 0px -50% 0px" },
+		);
+		for (const s of stories) {
+			const el = document.getElementById(s.id);
+			if (el) io.observe(el);
+		}
+		return () => io.disconnect();
+	}, [view, stories]);
+
+	const at = stories.findIndex((s) => s.id === active);
 	const seg = "inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-[8px] px-4 transition-[background-color,color,box-shadow] duration-150";
 
 	return (
@@ -94,8 +111,34 @@ export default function ThreadView({ stories, children }: { stories: StoryMeta[]
 				</div>
 			</div>
 
-			<div className={`enter mt-2 gap-16 sm:gap-20 ${view === "stories" ? "grid" : "hidden"}`}>
-				{children}
+			<div className={`enter ${view === "stories" ? "block" : "hidden"}`}>
+				<nav aria-label="Stops in this thread" className="sticky top-3 z-10 mx-auto mt-8 w-fit max-w-full">
+					<ol className="flex items-center gap-1 rounded-[12px] bg-card p-1 shadow-[0_0_0_1px_var(--hairline),var(--shadow-lg)]">
+						<li aria-hidden className="hidden px-3 font-mono text-[12px] text-ink-3 sm:block">
+							Traveler
+						</li>
+						{stories.map((s, i) => {
+							const on = i === at;
+							const mark = on ? "bg-tag" : i < at ? "bg-ink-3" : "border border-ink-3";
+							return (
+								<li key={s.id}>
+									<a
+										href={`#${s.id}`}
+										aria-current={on ? "step" : undefined}
+										className={`inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-[8px] px-3 font-mono text-[12px] transition-colors duration-200 ${
+											on ? "bg-raised text-ink" : "text-ink-3 hover:text-ink"
+										}`}
+									>
+										<span aria-hidden className={`size-[7px] shrink-0 rounded-[1px] transition-colors duration-200 ${mark}`} />
+										<span className="[font-variant-numeric:slashed-zero]">{s.op}</span>
+										<span className={on ? "inline" : "hidden sm:inline"}>{s.short}</span>
+									</a>
+								</li>
+							);
+						})}
+					</ol>
+				</nav>
+				<div className="mt-2 grid gap-16 sm:gap-20">{children}</div>
 			</div>
 
 			{view === "grid" && (

@@ -21,6 +21,7 @@ export const TRAVELER: { op: string; station: string; detail: string; status: St
 
 export type StoryMeta = {
 	id: string;
+	short: string;
 	op: string;
 	when: string;
 	goal: string;
@@ -35,6 +36,7 @@ export type StoryMeta = {
 export const STORIES: StoryMeta[] = [
 	{
 		id: "cube",
+		short: "PCB",
 		op: "30",
 		when: "2025",
 		goal: "Learning to take a design from schematic to a working board",
@@ -47,6 +49,7 @@ export const STORIES: StoryMeta[] = [
 	},
 	{
 		id: "motorola",
+		short: "Motorola",
 		op: "40",
 		when: "Summer 2026",
 		goal: "Learning how a product gets from design to production",
@@ -58,6 +61,7 @@ export const STORIES: StoryMeta[] = [
 	},
 	{
 		id: "flash",
+		short: "FLASH",
 		op: "50",
 		when: "Aug 2026 – May 2027",
 		goal: "Learning to lead a team on an open-ended problem",
@@ -68,6 +72,7 @@ export const STORIES: StoryMeta[] = [
 	},
 	{
 		id: "sentry",
+		short: "Sentry",
 		op: "70",
 		when: "Dec 2026 – now",
 		goal: "Learning how new technology gets tested in the field",
@@ -92,13 +97,6 @@ export type Project = {
 };
 
 export const OTHER_WORK: Project[] = [
-	{
-		group: "Hardware and systems",
-		name: "Aegis",
-		kind: "Hackathon",
-		line: "PPE access control. A YOLO model checks safety gear at the door and an ESP32 handles RFID and PIN. I owned the embedded side. Best First Hack at SwampHacks XI.",
-		href: "https://github.com/AndrewFesenko/Aegis",
-	},
 	{
 		group: "Hardware and systems",
 		name: "Convolution accelerator on a KV260",

@@ -17,8 +17,8 @@ function ArrowDown() {
 
 export default function Story({ id, op, when, goal, decision, tags, status, statusLabel, link, next, figure, children }: Props) {
 	return (
-		<article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 grid gap-x-12 gap-y-8 border-t rule pt-10 sm:pt-14 lg:grid-cols-12">
-			<header className="lg:sticky lg:top-8 lg:col-span-4 lg:self-start">
+		<article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 grid gap-x-12 gap-y-8 border-t rule pt-10 sm:pt-14 lg:grid-cols-12">
+			<header className="lg:sticky lg:top-20 lg:col-span-4 lg:self-start">
 				<div className="flex items-baseline justify-between gap-4 font-mono text-[12px] text-ink-3">
 					<span className="[font-variant-numeric:slashed-zero]">Op {op}</span>
 					<span>{when}</span>

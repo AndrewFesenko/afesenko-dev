@@ -1,5 +1,6 @@
 import Image from "next/image";
 import FlashFlow from "@/components/FlashFlow";
+import StatusTag from "@/components/StatusTag";
 import Story, { Beat } from "@/components/Story";
 import TestRack from "@/components/TestRack";
 import Traveler from "@/components/Traveler";
@@ -159,7 +160,24 @@ export default function Home() {
 
 							<Story
 								{...story("flash")}
-								figure={<FlashFlow />}
+								figure={
+									<div className="grid gap-6">
+										<FlashFlow />
+										<figure className="grid gap-3 sm:grid-cols-5 sm:items-end sm:gap-6">
+											<div className="overflow-hidden rounded-[14px] bg-raised sm:col-span-3">
+												<Image
+													src="/photos/flash-sldr.jpg"
+													alt="Andrew in a suit and FLASH name badge, standing beside the projector screen at a design review"
+													width={760}
+													height={608}
+													sizes="(min-width: 1024px) 460px, 100vw"
+													className="photo aspect-[5/4] h-auto w-full object-cover"
+												/>
+											</div>
+											<figcaption className="font-mono text-[12px] leading-4 text-ink-3 sm:col-span-2 sm:pb-1">Presenting at our system-level design review, fall 2026. The slides stay private.</figcaption>
+										</figure>
+									</div>
+								}
 							>
 								<Beat label="The problem">
 									<p>
@@ -220,7 +238,46 @@ export default function Home() {
 						</h2>
 						<p className="font-mono text-[12px] text-ink-3">Hackathons, coursework, team, personal and client projects</p>
 					</div>
-					<div className="mt-8 grid gap-12">
+					<article aria-labelledby="aegis" className="mt-8 grid gap-x-12 gap-y-8 rounded-[14px] bg-card p-5 shadow-[0_0_0_1px_var(--hairline),var(--shadow-sm)] sm:p-8 lg:grid-cols-12">
+						<div className="lg:col-span-5">
+							<p className="font-mono text-[12px] text-ink-3">Hackathon · SwampHacks XI · Team of 4</p>
+							<h3 id="aegis" className="mt-3 font-serif text-[32px] leading-[1.15] tracking-[-0.01em]">
+								Aegis
+							</h3>
+							<ul className="mt-4 flex flex-wrap gap-2" aria-label="Context">
+								<li>
+									<StatusTag status="done" label="Beginner Hack winner" />
+								</li>
+								<li className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">Embedded</li>
+								<li className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">Computer vision</li>
+							</ul>
+							<div className="mt-6 grid gap-4 leading-[1.6]">
+								<p>
+									Safety access control for labs and shops. A camera at the door checks for gear like a vest and goggles, and an ESP32 with a keypad and RFID reader handles who you are. Missing gear means the door stays locked.
+								</p>
+								<p className="text-ink-2">I owned the embedded side: the ESP32, keypad and RFID reader, and the link between them and the vision model. We built it in a weekend and won the Beginner Hack prize.</p>
+							</div>
+							<a href="https://github.com/AndrewFesenko/Aegis" target="_blank" rel="noreferrer" className="link mt-5 inline-flex min-h-11 items-center gap-1.5">
+								Code on GitHub
+								<ExternalIcon />
+							</a>
+						</div>
+						<div className="grid grid-cols-2 gap-3 lg:col-span-7">
+							{[
+								{ src: "/photos/aegis-demo.jpg", w: 1400, h: 933, alt: "Andrew demoing Aegis on a laptop to a judge while a teammate in a safety vest and goggles watches", cap: "Demoing it to a judge", span: "col-span-2", aspect: "aspect-[3/2]" },
+								{ src: "/photos/aegis-denied.jpg", w: 1200, h: 512, alt: "The Aegis dashboard showing Entry denied, next to the keypad, RFID reader and ESP32 on the table", cap: "No gear, no entry", span: "", aspect: "aspect-[4/3]" },
+								{ src: "/photos/aegis-win.jpg", w: 1200, h: 803, alt: "The four Aegis teammates smiling with their prize boxes", cap: "The team, after the awards", span: "", aspect: "aspect-[4/3]" },
+							].map((ph) => (
+								<figure key={ph.src} className={ph.span}>
+									<div className="overflow-hidden rounded-[10px] bg-raised">
+										<Image src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} sizes="(min-width: 1024px) 680px, 100vw" className={`photo ${ph.aspect} h-auto w-full object-cover`} />
+									</div>
+									<figcaption className="mt-2 font-mono text-[12px] leading-4 text-ink-3">{ph.cap}</figcaption>
+								</figure>
+							))}
+						</div>
+					</article>
+					<div className="mt-16 grid gap-12">
 						{(["Hardware and systems", "Software and AI"] as const).map((group) => (
 							<div key={group}>
 								<h3 className="font-mono text-[12px] text-ink-3">{group}</h3>
