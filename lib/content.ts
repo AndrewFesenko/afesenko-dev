@@ -14,7 +14,7 @@ export const TRAVELER: { op: string; station: string; detail: string; status: St
 	{ op: "40", station: "Motorola Solutions", detail: "NPI prototype builds", status: "done", href: "#motorola" },
 	{ op: "50", station: "Lockheed Martin IPPD", detail: "Team lead, FLASH", status: "in progress", href: "#flash" },
 	{ op: "60", station: "GW Jets", detail: "Web developer, contract", status: "ongoing" },
-	{ op: "70", station: "Sentry Operations", detail: "UAS Software & Test Engineer", status: "starting", href: "#sentry" },
+	{ op: "70", station: "Sentry Operations", detail: "UAS Software & Test Engineer", status: "ongoing", href: "#sentry" },
 	{ op: "80", station: "University of Florida", detail: "B.S. Computer Engineering", status: "scheduled" },
 	{ op: "90", station: "Next station", detail: "Product or program role", status: "open", href: "#contact" },
 ];
@@ -78,7 +78,7 @@ export const STORIES: StoryMeta[] = [
 		goal: "Learning how new technology gets tested in the field",
 		decision: "None yet. I joined in December 2026, and the field log below stays empty until there’s something real to put in it.",
 		tags: ["Contract", "UAS", "Test and simulation"],
-		status: "starting",
+		status: "ongoing",
 		link: { href: "https://sentryoperations.com", label: "sentryoperations.com" },
 		next: { op: "90", label: "Next station", href: "#contact" },
 	},
@@ -171,9 +171,9 @@ export const EDUCATION = {
 };
 
 export const PHOTOS = [
-	{ src: "/photos/dog.jpg", alt: "A beagle smiling at the camera on a brick patio", caption: "My dog", w: 900, h: 1200 },
-	{ src: "/photos/pc-build.jpg", alt: "Inside a PC with an MSI GeForce RTX card and liquid cooler", caption: "The PC I built", w: 900, h: 1200 },
 	{ src: "/photos/welding.jpg", alt: "Welding an aluminum frame in a garage shop, sparks flying", caption: "Welding with my dad, years ago", w: 900, h: 1344 },
+	{ src: "/photos/pc-build.jpg", alt: "Inside a PC with an MSI GeForce RTX card and liquid cooler", caption: "The PC I built", w: 900, h: 1200 },
+	{ src: "/photos/dog.jpg", alt: "A beagle smiling at the camera on a brick patio", caption: "My dog", w: 900, h: 1200 },
 ];
 
 export const ARCHIVE = [

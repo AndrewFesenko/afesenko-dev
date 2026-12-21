@@ -146,7 +146,7 @@ export default function Home() {
 													</div>
 												))}
 											</div>
-											<figcaption className="mt-3 font-mono text-[12px] leading-4 text-ink-3">Where I spent summer 2026. Photos from the lab stay inside.</figcaption>
+											<figcaption className="mt-3 font-mono text-[12px] leading-4 text-ink-3">Where I spent summer 2026, building prototype boards for radio systems and other devices. No photos from inside the lab, so these are from the front door.</figcaption>
 										</figure>
 										<TestRack />
 									</div>
@@ -386,7 +386,7 @@ export default function Home() {
 						<div className="mt-6 grid max-w-[60ch] gap-4 leading-[1.6]">
 							<p>I’m Ukrainian, and some of my favorite memories are visits to my family’s farm there, running through fields of crops and flowers all day.</p>
 							<p>
-								I got into engineering through things I could hold: a PC I built, a car I modified with my dad, welding with him when I was younger, boards on a bench.
+								I got into engineering through my dad. He did metal work, and growing up next to him I learned to weld and use power tools, and found out how much I love building things with my hands. That turned into projects of my own: the PC I built, a car we modified together, and eventually my first PCB.
 							</p>
 							<p>My interest in management came from my mom. Over time I noticed the part I enjoy most is the work around the engineering: deciding what to build, getting a team lined up behind it, and running the test day. What I want next is a role that uses both sides: enough technical depth to know what I’m asking engineers for, and owning the work end to end, from the first idea to the day it ships.</p>
 							<p className="text-ink-2">Outside of work: climbing, running, the gym, PC games and my dog.</p>
