@@ -13,8 +13,8 @@ export const TRAVELER: { op: string; station: string; detail: string; status: St
 	{ op: "30", station: "First PCB", detail: "Self-balancing cube", status: "done", href: "#cube" },
 	{ op: "40", station: "Motorola Solutions", detail: "NPI prototype builds", status: "done", href: "#motorola" },
 	{ op: "50", station: "Lockheed Martin IPPD", detail: "Team lead, FLASH", status: "in progress", href: "#flash" },
-	{ op: "60", station: "Sentry Operations", detail: "UAS Software & Test Engineer", status: "starting", href: "#sentry" },
-	{ op: "70", station: "GW Jets", detail: "Web developer, contract", status: "ongoing" },
+	{ op: "60", station: "GW Jets", detail: "Web developer, contract", status: "ongoing" },
+	{ op: "70", station: "Sentry Operations", detail: "UAS Software & Test Engineer", status: "starting", href: "#sentry" },
 	{ op: "80", station: "University of Florida", detail: "B.S. Computer Engineering", status: "scheduled" },
 	{ op: "90", station: "Next station", detail: "Product or program role", status: "open", href: "#contact" },
 ];
@@ -36,6 +36,12 @@ export const OTHER_WORK: Project[] = [
 		href: "https://github.com/AndrewFesenko/Aegis",
 	},
 	{
+		name: "GatorChef",
+		kind: "Team of 5",
+		line: "Scan a grocery receipt, get meals you can cook from what you already own. Receipt text is matched to real ingredients first, an LLM is only asked when that fails, and its answer still has to match a real ingredient before it reaches your pantry.",
+		href: "https://github.com/AndrewFesenko/GatorChef",
+	},
+	{
 		name: "Convolution accelerator on a KV260",
 		kind: "Coursework",
 		line: "A DRAM DMA interface and a 1-D convolution accelerator, built with a partner. I handled the Vivado side: IP integration, simulation, bitstream and board runs.",
@@ -46,20 +52,22 @@ export const OTHER_WORK: Project[] = [
 		line: "A MicroBlaze system on a Spartan-7 with a custom SHA-256 accelerator over DMA, running PetaLinux.",
 	},
 	{
-		name: "VR statics trainer",
-		kind: "Research",
-		line: "A Unity VR game for engineering statics at the GLaDE Lab, with Python and C# scripts that generate randomized problems that stay solvable.",
+		name: "City pathfinding",
+		kind: "Team of 3",
+		line: "Dijkstra and A* in C++ over 100,000+ real Los Angeles intersections, with traffic multipliers and road closures to see how the best route changes.",
+		href: "https://github.com/AndrewFesenko/City-Pathfinding",
+	},
+	{
+		name: "Basketball analytics",
+		kind: "Personal",
+		line: "Started after UF won the 2025 national title. YOLO tracks players and the ball, teams are assigned by jersey color, and every possession is mapped onto a top-down court.",
+		href: "https://github.com/AndrewFesenko/ai-basketball-analytics",
 	},
 	{
 		name: "GW Jets aircraft tools",
 		kind: "Client work",
 		line: "For a private jet brokerage: a cabin comparison tool that draws floor plans from cabin dimensions, an aircraft comparison covering about 150 aircraft, and a fix for contact forms that had quietly stopped arriving.",
 		href: "https://gwjets.com",
-	},
-	{
-		name: "Student Services automation",
-		kind: "Job",
-		line: "REST services at Palm Beach State that moved paper processes online, including a Node.js service that files JotForm submissions into Box over OAuth2.",
 	},
 ];
 

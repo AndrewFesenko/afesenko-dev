@@ -82,7 +82,7 @@ export default function Home() {
 								One thread, four stops
 							</h2>
 							<p className="max-w-[60ch] leading-[1.6] text-ink-2 lg:col-span-8">
-								Each project is written the same way: what I set out to learn, the decision that mattered, what happened, and what I carried into the next one. The op numbers match the traveler above.
+								Each project is written the same way: what I set out to learn, the decision that mattered, what happened, and what I carried into the next one. The op numbers match the traveler above. Op 60, contract web work for GW Jets, is under Experience.
 							</p>
 						</div>
 
@@ -92,8 +92,8 @@ export default function Home() {
 								op="30"
 								when="2025"
 								goal="Learning to take a design from schematic to a working board"
-								decision="Design my own PCB instead of wiring dev boards together."
-								tags={["Personal project", "Solo", "Hardware"]}
+								decision="Lay out my own PCB in KiCad instead of copying the reference build’s wiring."
+								tags={["Personal project", "Solo", "Hardware", "KiCad"]}
 								status="done"
 								statusLabel="balances"
 								link={{ href: "https://github.com/AndrewFesenko/self-balancing-cube", label: "Code on GitHub" }}
@@ -110,25 +110,31 @@ export default function Home() {
 												className="photo aspect-[16/10] h-auto w-full object-cover object-[50%_60%]"
 											/>
 										</div>
-										<figcaption className="mt-3 font-mono text-[12px] leading-4 text-ink-3">The bare board, before assembly. I laid it out myself.</figcaption>
+										<figcaption className="mt-3 font-mono text-[12px] leading-4 text-ink-3">The bare board before assembly, laid out in KiCad.</figcaption>
 									</figure>
 								}
 							>
 								<Beat label="Why I built it">
-									<p>I saw a self-balancing cube online and thought it was one of the coolest things I had seen. I wanted to build one, and I wanted the board inside it to be mine.</p>
+									<p>
+										I came across{" "}
+										<a href="https://github.com/remrc/Self-Balancing-Cube" target="_blank" rel="noreferrer" className="link">
+											remrc’s self-balancing cube
+										</a>
+										, a small cube that stands up on one corner and refuses to fall over, and I couldn’t stop thinking about it. I wanted to build my own, and I wanted the board inside it to be mine.
+									</p>
 								</Beat>
 								<Beat label="How it works">
 									<p>
-										Brushless motors spin reaction wheels inside the cube. An ESP32 reads tilt from an MPU6050 IMU and runs a PID loop that speeds the wheels up or slows them down to push the cube back upright. Bluetooth calibration lets me tune it while it runs.
+										Three Nidec 24H brushless motors spin reaction wheels, one per axis. An ESP32 reads tilt from an MPU6050 IMU and runs a PID loop that speeds each wheel up or slows it down, and the reaction torque pushes the cube back upright. I can tune the loop over Bluetooth while it balances. The control code builds on remrc’s open-source firmware, adapted to my board and parts.
 									</p>
 								</Beat>
 								<Beat label="What happened">
 									<p>
-										My first schematic was wrong. I fixed it and ran the circuit in an online ESP32 simulator, where everything worked. The real board still didn’t, because one of the parts I ordered wasn’t the part I had simulated. With the right part in, it balances on an edge and on a vertex.
+										I wired the circuit on stripboard first, then laid out my own PCB in KiCad, powered by a 3S LiPo. My first schematic had mistakes in it. I fixed them and checked the circuit in an online ESP32 simulator, where everything passed. Then the real board didn’t work, because one part I had ordered wasn’t the part I simulated. With the right part in, the cube balances on an edge and on a single vertex.
 									</p>
 								</Beat>
 								<Beat label="What I took from it">
-									<p>A simulation only checks the design you drew, not the parts that show up. Catching that gap before it reaches volume is the whole job of a first-article build, which is what I worked on next.</p>
+									<p>A simulation only checks the design you drew, not the parts that arrive. Closing the gap between the drawing and real hardware is exactly what a first-article build is for, and that’s where I went next.</p>
 								</Beat>
 							</Story>
 
@@ -137,7 +143,7 @@ export default function Home() {
 								op="40"
 								when="Summer 2026"
 								goal="Learning how a product gets from design to production"
-								decision="Give the camera test fixture a simulator mode, so its software could be built and tested without the rack."
+								decision="Raise manufacturability problems with design engineers in product reviews, instead of reworking the same defect build after build."
 								tags={["Internship", "Manufacturing", "Cross-functional"]}
 								status="done"
 								statusLabel="complete"
@@ -162,7 +168,7 @@ export default function Home() {
 								</Beat>
 								<Beat label="What I took from it">
 									<p>
-										Most defects I chased weren’t hard engineering. They were information that hadn’t reached the right person yet: a placement issue the design team didn’t know about, a setup step operators had to remember. Moving that information was the most useful thing I did, and it’s why I wanted to lead the work next.
+										Most of the problems I chased weren’t hard engineering. They were things one team knew and another didn’t: a placement issue the design engineers hadn’t seen, a setup step operators had to remember by hand. Getting that information to the right people fixed more than any single repair, and it’s why I wanted to lead the work next.
 									</p>
 								</Beat>
 							</Story>
@@ -175,7 +181,7 @@ export default function Home() {
 								decision="Set the limits before the features: the AI only acts through a fixed set of tools, never a shell."
 								tags={["Senior design", "Lockheed Martin sponsor", "Team lead of 6"]}
 								status="in progress"
-								next={{ op: "60", label: "Sentry", href: "#sentry" }}
+								next={{ op: "70", label: "Sentry", href: "#sentry" }}
 								figure={<FlashFlow />}
 							>
 								<Beat label="The problem">
@@ -197,13 +203,13 @@ export default function Home() {
 									</p>
 								</Beat>
 								<Beat label="What I’m taking from it so far">
-									<p>The hard part of leading six people hasn’t been the tooling. It’s agreeing on what done means and keeping everyone pointed at it. Lockheed owns the work, so the details here stay high level.</p>
+									<p>The hard part of leading six people hasn’t been the tooling. It’s agreeing on what done means, and finding an approach to a problem nobody has a clean answer to yet. That second part is also what makes it fun. Lockheed owns the work, so the details here stay high level.</p>
 								</Beat>
 							</Story>
 
 							<Story
 								id="sentry"
-								op="60"
+								op="70"
 								when="Dec 2026 – now"
 								goal="Learning how new technology gets tested in the field"
 								decision="None yet. I start this month, and the log below stays empty until there’s something real in it."
@@ -243,7 +249,7 @@ export default function Home() {
 						<h2 id="more" className={h2}>
 							Other work
 						</h2>
-						<p className="font-mono text-[12px] text-ink-3">Hackathon, coursework, research, client and job</p>
+						<p className="font-mono text-[12px] text-ink-3">Hackathon, team, coursework, personal and client work</p>
 					</div>
 					<ul className="mt-8 border-b rule">
 						{OTHER_WORK.map((p) => {
@@ -251,7 +257,7 @@ export default function Home() {
 								<>
 									<span className="font-medium sm:col-span-4">{p.name}</span>
 									<span className="leading-[1.6] text-ink-2 sm:col-span-6">{p.line}</span>
-									<span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-ink-3 sm:col-span-2 sm:justify-end">
+									<span className="inline-flex items-center gap-1.5 self-start font-mono text-[12px] leading-6 text-ink-3 sm:col-span-2 sm:justify-end">
 										{p.kind}
 										{p.href && <ExternalIcon />}
 									</span>
@@ -303,9 +309,7 @@ export default function Home() {
 							About me
 						</h2>
 						<div className="mt-6 grid max-w-[60ch] gap-4 leading-[1.6]">
-							<p>
-								I’m Ukrainian, and some of my favorite memories are from visiting family there. They lived on a farm with animals, crops and fields of flowers that went on as far as I could see, and I would spend whole days running through them.
-							</p>
+							<p>I’m Ukrainian, and some of my favorite memories are visits to my family’s farm there, running through fields of crops and flowers all day.</p>
 							<p>
 								I got into engineering through things I could hold: a PC I built, a car I modified with my dad, welding in the shop, boards on a bench. Along the way I noticed the part I enjoy most is the work around the engineering: deciding what to build, getting a team lined up behind it, and running the test day. That’s where I’m heading, with enough hardware behind me to know what I’m asking engineers for.
 							</p>
