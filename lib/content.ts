@@ -178,5 +178,5 @@ export const PHOTOS = [
 
 export const ARCHIVE = [
 	{ rev: "Rev A", years: "2025", stack: "React, Three.js", img: "/archive/v1.jpg", href: "https://v1.afesenko.com" },
-	{ rev: "Rev B", years: "2026", stack: "Next.js, dark theme", img: "/archive/v2.jpg", href: "https://v2.afesenko.com" },
+	{ rev: "Rev B", years: "2026", stack: "Next.js, dark theme", img: "/archive/v2.jpg", href: "https://github.com/AndrewFesenko/afesenko-dev/tree/v2" },
 ];
