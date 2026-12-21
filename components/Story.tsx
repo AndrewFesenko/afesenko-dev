@@ -1,18 +1,8 @@
 import type { ReactNode } from "react";
-import type { Status } from "@/lib/content";
+import type { StoryMeta } from "@/lib/content";
 import StatusTag from "./StatusTag";
 
-type Props = {
-	id: string;
-	op: string;
-	when: string;
-	goal: string;
-	decision: string;
-	tags: string[];
-	status: Status;
-	statusLabel?: string;
-	link?: { href: string; label: string };
-	next: { op: string; label: string; href: string };
+type Props = StoryMeta & {
 	figure?: ReactNode;
 	children: ReactNode;
 };

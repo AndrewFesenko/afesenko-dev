@@ -3,7 +3,8 @@ import FlashFlow from "@/components/FlashFlow";
 import Story, { Beat } from "@/components/Story";
 import TestRack from "@/components/TestRack";
 import Traveler from "@/components/Traveler";
-import { ARCHIVE, EDUCATION, EXPERIENCE, FIELD_LOG, LINKS, OTHER_WORK, PHOTOS } from "@/lib/content";
+import ThreadView from "@/components/ThreadView";
+import { ARCHIVE, EDUCATION, EXPERIENCE, FIELD_LOG, LINKS, OTHER_WORK, PHOTOS, STORIES, story } from "@/lib/content";
 
 function ExternalIcon() {
 	return (
@@ -86,18 +87,9 @@ export default function Home() {
 							</p>
 						</div>
 
-						<div className="mt-12 grid gap-16 pb-20 sm:gap-20 sm:pb-28">
+						<ThreadView stories={STORIES}>
 							<Story
-								id="cube"
-								op="30"
-								when="2025"
-								goal="Learning to take a design from schematic to a working board"
-								decision="Lay out my own PCB in KiCad instead of copying the reference build’s wiring."
-								tags={["Personal project", "Solo", "Hardware", "KiCad"]}
-								status="done"
-								statusLabel="balances"
-								link={{ href: "https://github.com/AndrewFesenko/self-balancing-cube", label: "Code on GitHub" }}
-								next={{ op: "40", label: "Motorola", href: "#motorola" }}
+								{...story("cube")}
 								figure={
 									<figure>
 										<div className="overflow-hidden rounded-[14px] bg-[#24201b]">
@@ -139,15 +131,7 @@ export default function Home() {
 							</Story>
 
 							<Story
-								id="motorola"
-								op="40"
-								when="Summer 2026"
-								goal="Learning how a product gets from design to production"
-								decision="Replace the camera line’s manual serial scanning and per-unit setup with a fixture that runs each bay on its own."
-								tags={["Internship", "Manufacturing", "Cross-functional"]}
-								status="done"
-								statusLabel="complete"
-								next={{ op: "50", label: "Lockheed FLASH", href: "#flash" }}
+								{...story("motorola")}
 								figure={<TestRack />}
 							>
 								<Beat label="The problem">
@@ -174,49 +158,34 @@ export default function Home() {
 							</Story>
 
 							<Story
-								id="flash"
-								op="50"
-								when="Aug 2026 – May 2027"
-								goal="Learning to lead a team on an open-ended problem"
-								decision="Set the limits before the features: the AI only acts through a fixed set of tools, never a shell."
-								tags={["Senior design", "Lockheed Martin sponsor", "Team lead of 6"]}
-								status="in progress"
-								next={{ op: "70", label: "Sentry", href: "#sentry" }}
+								{...story("flash")}
 								figure={<FlashFlow />}
 							>
 								<Beat label="The problem">
 									<p>
-										Before a chip can be manufactured, its layout has to pass thousands of foundry design rules. Real designs come back with long reports of violations, and engineers spend days clearing ones that are tedious rather than hard. Lockheed asked our team how much of that an AI assistant could take on, inside their own tools and with their own data.
+										Before a chip can be manufactured, its layout has to pass thousands of foundry design rules. Real designs come back with long reports of violations, and engineers spend days clearing ones that are tedious rather than hard. Lockheed asked our team how much of that work an AI assistant could take on.
 									</p>
 								</Beat>
 								<Beat label="How it works">
 									<p>
-										FLASH reads a design rule check report, groups the violations, looks up the foundry rule behind each one, explains it with a citation and suggests a fix. Routine violations get cleared. Hard ones go to an engineer with the explanation attached.
+										FLASH reads a design rule check report, groups the violations, looks up the foundry rule behind each one, explains it with a citation and suggests a fix. It’s built to clear routine violations on its own and hand hard ones to an engineer with the explanation attached.
 									</p>
 								</Beat>
 								<Beat label="What I did">
 									<p>
-										I lead the team of six. Our early calls were about limits: fixed tools instead of a shell, one codebase that runs on the university server and inside Lockheed with only a config file changing, and design data that only goes to models approved to see it.
+										I lead the team of six: I run our weekly scrums, keep task owners clear, and lead the weekly check-in with Lockheed’s engineers, where we show progress and confirm requirements. Our early calls were about limits: fixed tools instead of a shell, one codebase that moves between environments by changing a config file, and strict rules on which models are allowed to see design data.
 									</p>
 									<p>
-										On the technical side, I ran a design end to end through the Synopsys flow, from SystemVerilog RTL through synthesis and static timing analysis, to set the power, performance and area baseline we measure against, and built a test generation loop that keeps generating, correcting and verifying until the design passes.
+										On the technical side, I ran an open-source design end to end through the Synopsys flow, from SystemVerilog RTL through synthesis and static timing analysis, to set the power, performance and area baseline we measure against.
 									</p>
 								</Beat>
 								<Beat label="What I’m taking from it so far">
-									<p>The hard part of leading six people hasn’t been the tooling. It’s agreeing on what done means, and finding an approach to a problem nobody has a clean answer to yet. That second part is also what makes it fun. Lockheed owns the work, so the details here stay high level.</p>
+									<p>The hard part of leading six people hasn’t been the tooling. It’s agreeing on what done means, and finding an approach to a problem nobody has a clean answer to yet. That second part is also what makes it fun. Lockheed owns the work and it’s under NDA, so the details here stay high level.</p>
 								</Beat>
 							</Story>
 
 							<Story
-								id="sentry"
-								op="70"
-								when="Dec 2026 – now"
-								goal="Learning how new technology gets tested in the field"
-								decision="None yet. I start this month, and the log below stays empty until there’s something real in it."
-								tags={["Contract", "UAS", "Test and simulation"]}
-								status="starting"
-								link={{ href: "https://sentryoperations.com", label: "sentryoperations.com" }}
-								next={{ op: "90", label: "Next station", href: "#contact" }}
+								{...story("sentry")}
 								figure={
 									<figure className="rounded-[14px] bg-card p-5 sm:p-6" style={{ boxShadow: "0 0 0 1px var(--hairline), var(--shadow-sm)" }}>
 										<p className="font-mono text-[12px] text-ink-3">Field log</p>
@@ -240,7 +209,7 @@ export default function Home() {
 									<p>It puts the last three stops together: real hardware, a test plan that has to hold up in front of other people, and owning an event from setup to debrief.</p>
 								</Beat>
 							</Story>
-						</div>
+						</ThreadView>
 					</div>
 				</section>
 
@@ -318,8 +287,9 @@ export default function Home() {
 						<div className="mt-6 grid max-w-[60ch] gap-4 leading-[1.6]">
 							<p>I’m Ukrainian, and some of my favorite memories are visits to my family’s farm there, running through fields of crops and flowers all day.</p>
 							<p>
-								I got into engineering through things I could hold: a PC I built, a car I modified with my dad, welding in the shop, boards on a bench. Along the way I noticed the part I enjoy most is the work around the engineering: deciding what to build, getting a team lined up behind it, and running the test day. That’s where I’m heading, with enough hardware behind me to know what I’m asking engineers for.
+								I got into engineering through things I could hold: a PC I built, a car I modified and welding I did with my dad when I was younger, boards on a bench. My interest in management came from my mom. Along the way I noticed the part I enjoy most is the work around the engineering: deciding what to build, getting a team lined up behind it, and running the test day.
 							</p>
+							<p>What I want next is a role that uses both sides: enough technical depth to know what I’m asking engineers for, and owning the work end to end, from the first idea to the day it ships.</p>
 							<p className="text-ink-2">Outside of work: climbing, running, the gym, PC games and my dog.</p>
 						</div>
 					</div>
@@ -350,7 +320,7 @@ export default function Home() {
 								A product or program role
 							</h2>
 							<p className="mt-4 max-w-[48ch] text-[20px] leading-[1.5] text-[#d9d1c4]">
-								I’m looking for product, technical program and hardware roles after May 2027. Email is the fastest way to reach me.
+								I’m looking for product, technical program and hardware roles after May 2027, where I can own the work end to end. Email is the fastest way to reach me.
 							</p>
 						</div>
 						<div className="flex flex-col gap-4 lg:col-span-5 lg:items-end lg:justify-end">
