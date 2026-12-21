@@ -76,7 +76,7 @@ export const STORIES: StoryMeta[] = [
 		op: "70",
 		when: "Dec 2026 – now",
 		goal: "Learning how new technology gets tested in the field",
-		decision: "None yet. I start this month, and the log below stays empty until there’s something real in it.",
+		decision: "None yet. I joined in December 2026, and the field log below stays empty until there’s something real to put in it.",
 		tags: ["Contract", "UAS", "Test and simulation"],
 		status: "starting",
 		link: { href: "https://sentryoperations.com", label: "sentryoperations.com" },

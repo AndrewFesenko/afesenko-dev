@@ -37,7 +37,7 @@ export default function FlashFlow() {
 			<div className="mt-4 grid gap-3 sm:grid-cols-2">
 				<div className="rounded-[10px] bg-paper p-3 hairline">
 					<p className="font-mono text-[12px] text-ink-3">Routine violations</p>
-					<p className="mt-1 text-[16px] leading-6">Cleared, with a record of why</p>
+					<p className="mt-1 text-[16px] leading-6">Built to clear them, with a record of why</p>
 				</div>
 				<div className="rounded-[10px] bg-paper p-3 hairline">
 					<p className="font-mono text-[12px] text-ink-3">Hard ones</p>
