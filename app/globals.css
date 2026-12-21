@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
+@theme {
+	--color-paper: #f7f4ee;
+	--color-card: #fdfbf7;
+	--color-raised: #efe9df;
+	--color-ink: #1f1b16;
+	--color-ink-2: #5e554a;
+	--color-ink-3: #706759;
+	--color-tag: #b4441a;
+	--color-pass: #2f7a4a;
+	--color-wait: #a86a12;
+
+	--font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+	--font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+	--font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+	--ease-out-soft: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	--hairline: rgb(31 27 22 / 0.1);
+	--hairline-strong: rgb(31 27 22 / 0.18);
+	--shadow-sm: 0 1px 1px rgb(60 40 20 / 0.04), 0 2px 2px rgb(60 40 20 / 0.04), 0 4px 4px rgb(60 40 20 / 0.04), 0 8px 8px rgb(60 40 20 / 0.04);
+	--shadow-lg: 0 2px 2px rgb(60 40 20 / 0.04), 0 4px 4px rgb(60 40 20 / 0.04), 0 8px 8px rgb(60 40 20 / 0.04), 0 16px 16px rgb(60 40 20 / 0.04), 0 32px 32px rgb(60 40 20 / 0.05);
+	color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+	background: var(--color-paper);
+	color: var(--color-ink);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-synthesis: none;
+	scroll-behavior: smooth;
+	scroll-padding-top: 24px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--font-sans);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+h1, h2, h3 {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+::selection {
+	background: rgb(180 68 26 / 0.18);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-ink);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.hairline {
+	box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.rule {
+	border-color: var(--hairline);
+}
+
+.link {
+	text-decoration-line: underline;
+	text-decoration-color: var(--hairline-strong);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+	transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.link:hover {
+		text-decoration-color: currentColor;
+	}
+}
+
+.photo {
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes blink {
+	to {
+		opacity: 0.35;
+	}
+}
+
+.enter {
+	animation: rise 600ms var(--ease-out-soft) both;
+	animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.enter {
+		animation-name: fade;
+		animation-duration: 300ms;
+	}
 }
