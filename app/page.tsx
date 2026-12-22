@@ -84,7 +84,7 @@ export default function Home() {
 								One thread, four stops
 							</h2>
 							<p className="max-w-[60ch] leading-[1.6] text-ink-2 lg:col-span-8">
-								Each project is written the same way: what I set out to learn, the decision that mattered, what happened, and what I carried into the next one. The op numbers match the traveler above. Op 60, contract web work for GW Jets, is under Experience.
+								Each project is written the same way: what I set out to learn, the decision that mattered, what happened, and what I carried into the next one. The op numbers match the traveler above. Op 60, my developer work for GW Jets, is under Experience.
 							</p>
 						</div>
 
