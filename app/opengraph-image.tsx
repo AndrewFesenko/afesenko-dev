@@ -32,7 +32,7 @@ export default function OpengraphImage() {
 				</div>
 				<div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, color: "#b4441a", fontFamily: "monospace" }}>
 					<div style={{ width: 14, height: 14, border: "2px dashed #b4441a" }} />
-					Next station: product or program role
+					Next station: still a mystery
 				</div>
 			</div>
 		),

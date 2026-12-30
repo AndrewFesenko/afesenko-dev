@@ -511,10 +511,10 @@ export default function Home() {
 						<div className="lg:col-span-7">
 							<p className="font-mono text-[12px] text-[#b5ab9b] [font-variant-numeric:slashed-zero]">Op 90 · Next station</p>
 							<h2 id="contact" className={`${h2} mt-3 scroll-mt-16`}>
-								A product or program role
+								Still a mystery
 							</h2>
 							<p className="mt-4 max-w-[48ch] text-[20px] leading-[1.5] text-[#d9d1c4]">
-								I’m interested in associate product, technical program and hardware roles after May 2027. If you work in product and want to compare notes, I’d like that too. Email is the fastest way to reach me.
+								I graduate in May 2027 and I’m looking for a full-time role. I’m interested in associate product management, embedded software and hardware. If you’re hiring, or just want to chat about something you’re building, reach out and say hi.
 							</p>
 						</div>
 						<div className="flex flex-col gap-4 lg:col-span-5 lg:items-end lg:justify-end">
