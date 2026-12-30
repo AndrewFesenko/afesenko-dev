@@ -154,10 +154,12 @@ export default function ThreadView({ stories, children }: { stories: StoryMeta[]
 								<span>{s.when}</span>
 							</div>
 							<h3 className="mt-3 font-serif text-[20px] leading-[1.3]">{s.goal}</h3>
-							<div className="mt-4 border-l-2 border-tag pl-4">
-								<p className="font-mono text-[12px] text-ink-3">Key decision</p>
-								<p className="mt-1 leading-6 text-ink-2">{s.decision}</p>
-							</div>
+							{s.result && (
+								<div className="mt-4 border-l-2 border-tag pl-4">
+									<p className="font-mono text-[12px] text-ink-3">Result</p>
+									<p className="mt-1 leading-6 text-ink-2">{s.result}</p>
+								</div>
+							)}
 							<ul className="mt-5 flex flex-wrap gap-2" aria-label="Context">
 								<li>
 									<StatusTag status={s.status} label={s.statusLabel} />

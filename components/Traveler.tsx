@@ -39,7 +39,7 @@ export default function Traveler() {
 									</span>
 									<span className="mt-0.5 block font-mono text-[12px] leading-4 text-ink-3">{row.detail}</span>
 								</span>
-								<StatusTag status={row.status} />
+								<StatusTag status={row.status} label={row.label} />
 							</>
 						);
 						const cls = "flex items-center gap-3 py-2.5";

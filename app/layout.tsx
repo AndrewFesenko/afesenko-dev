@@ -21,7 +21,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const description =
-	"Computer engineering at the University of Florida, graduating May 2027. Prototype builds at Motorola Solutions, team lead on a Lockheed Martin sponsored chip design project, UAS test engineering at Sentry Operations.";
+	"Computer engineer at the University of Florida, graduating May 2027 and working toward product management. Took a camera test from five steps to one at Motorola Solutions and leads a six-person project sponsored by Lockheed Martin.";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://afesenko.com"),

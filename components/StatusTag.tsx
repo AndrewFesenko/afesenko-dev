@@ -2,7 +2,6 @@ import type { Status } from "@/lib/content";
 
 const MARK: Record<Status, string> = {
 	done: "bg-ink-3",
-	ongoing: "bg-ink",
 	"in progress": "bg-tag",
 	starting: "border border-tag bg-transparent",
 	scheduled: "border border-ink-3 bg-transparent",

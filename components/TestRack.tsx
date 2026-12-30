@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const STATES = ["Idle", "Door closed", "Locked", "Testing", "Pass", "Unlocked"] as const;
+const STATES = ["Ready", "Locked", "Serial read", "Testing", "Pass", "Unlocked"] as const;
 type State = (typeof STATES)[number];
 
 const TOWER: Record<State, { color: string; label: string }> = {
-	Idle: { color: "var(--color-ink-3)", label: "off" },
-	"Door closed": { color: "var(--color-wait)", label: "amber" },
+	Ready: { color: "var(--color-ink-3)", label: "off" },
 	Locked: { color: "var(--color-wait)", label: "amber" },
+	"Serial read": { color: "var(--color-wait)", label: "amber" },
 	Testing: { color: "var(--color-wait)", label: "amber, blinking" },
 	Pass: { color: "var(--color-pass)", label: "green" },
 	Unlocked: { color: "var(--color-pass)", label: "green" },
@@ -47,7 +47,7 @@ export default function TestRack() {
 	return (
 		<figure className="rounded-[14px] bg-card p-5 sm:p-6" style={{ boxShadow: "0 0 0 1px var(--hairline), var(--shadow-sm)" }}>
 			<div className="flex items-center justify-between gap-4">
-				<p className="font-mono text-[12px] text-ink-3">Per-bay state machine, simulator mode</p>
+				<p className="font-mono text-[12px] text-ink-3">What happens after a camera is loaded</p>
 				<button
 					type="button"
 					onClick={run}

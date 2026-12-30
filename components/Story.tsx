@@ -15,7 +15,7 @@ function ArrowDown() {
 	);
 }
 
-export default function Story({ id, op, when, goal, decision, tags, status, statusLabel, link, next, figure, children }: Props) {
+export default function Story({ id, op, when, goal, result, decision, tags, status, statusLabel, link, next, figure, children }: Props) {
 	return (
 		<article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 grid gap-x-12 gap-y-8 border-t rule pt-10 sm:pt-14 lg:grid-cols-12">
 			<header className="lg:sticky lg:top-20 lg:col-span-4 lg:self-start">
@@ -26,10 +26,18 @@ export default function Story({ id, op, when, goal, decision, tags, status, stat
 				<h3 id={`${id}-title`} className="mt-4 font-serif text-[32px] leading-[1.15] tracking-[-0.01em]">
 					{goal}
 				</h3>
-				<div className="mt-5 border-l-2 border-tag pl-4">
-					<p className="font-mono text-[12px] text-ink-3">Key decision</p>
-					<p className="mt-1 leading-6">{decision}</p>
-				</div>
+				{result && (
+					<div className="mt-5 border-l-2 border-tag pl-4">
+						<p className="font-mono text-[12px] text-ink-3">Result</p>
+						<p className="mt-1 leading-6">{result}</p>
+					</div>
+				)}
+				{decision && (
+					<div className="mt-4 border-l-2 border-[var(--hairline-strong)] pl-4">
+						<p className="font-mono text-[12px] text-ink-3">Key decision</p>
+						<p className="mt-1 leading-6 text-ink-2">{decision}</p>
+					</div>
+				)}
 				<ul className="mt-6 flex flex-wrap gap-2" aria-label="Context">
 					<li>
 						<StatusTag status={status} label={statusLabel} />

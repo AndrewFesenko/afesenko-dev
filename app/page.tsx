@@ -1,11 +1,12 @@
 import Image from "next/image";
 import FlashFlow from "@/components/FlashFlow";
+import ProjectCard from "@/components/ProjectCard";
 import StatusTag from "@/components/StatusTag";
 import Story, { Beat } from "@/components/Story";
 import TestRack from "@/components/TestRack";
 import Traveler from "@/components/Traveler";
 import ThreadView from "@/components/ThreadView";
-import { ARCHIVE, EDUCATION, EXPERIENCE, FIELD_LOG, LINKS, OTHER_WORK, PHOTOS, STORIES, story } from "@/lib/content";
+import { ARCHIVE, EDUCATION, EXPERIENCE, LINKS, OTHER_WORK, PHOTOS, STORIES, story } from "@/lib/content";
 
 function ExternalIcon() {
 	return (
@@ -55,17 +56,17 @@ export default function Home() {
 							className="enter mt-5 font-serif text-[40px] leading-[1.08] tracking-[-0.015em] sm:text-[56px] sm:tracking-[-0.022em]"
 							style={{ "--i": 1 } as React.CSSProperties}
 						>
-							I build hardware and the software around it, and I like owning the whole problem.
+							I build hardware and software, and I like figuring out what’s worth building.
 						</h1>
 						<p className="enter mt-6 max-w-[36rem] text-[20px] leading-[1.5] text-ink-2" style={{ "--i": 2 } as React.CSSProperties}>
-							This site follows one thread: my first PCB, prototype radio builds at Motorola, leading a six-person senior design team sponsored by Lockheed Martin, and now a drone test role at Sentry. Each step changed how I work, and together they point toward product and program roles where I own the work end to end.
+							I’m a computer engineer working toward product management. At Motorola I took a camera test from five steps to one. Now I lead a six-person project sponsored by Lockheed Martin, work on autonomous drone development and testing at Sentry Operations, and do web development at GW Jets.
 						</p>
 						<div className="enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--i": 3 } as React.CSSProperties}>
 							<a
 								href="#work"
 								className="inline-flex h-12 items-center whitespace-nowrap rounded-[10px] bg-ink px-5 font-medium text-card transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-[#3a332b]"
 							>
-								Follow the thread
+								See my work
 							</a>
 							<a href={`mailto:${LINKS.email}`} className="link inline-flex min-h-11 items-center text-ink-2 hover:text-ink">
 								{LINKS.email}
@@ -74,6 +75,7 @@ export default function Home() {
 					</div>
 					<div className="enter lg:col-span-5" style={{ "--i": 2 } as React.CSSProperties}>
 						<Traveler />
+						<p className="mt-6 font-mono text-[12px] leading-5 text-ink-3">In a factory, a build traveler follows a board from station to station. This one follows me.</p>
 					</div>
 				</section>
 
@@ -84,7 +86,7 @@ export default function Home() {
 								One thread, four stops
 							</h2>
 							<p className="max-w-[60ch] leading-[1.6] text-ink-2 lg:col-span-8">
-								Each project is written the same way: what I set out to learn, the decision that mattered, what happened, and what I carried into the next one. The op numbers match the traveler above. Op 60, my developer work for GW Jets, is under Experience.
+								Each one covers the problem, what I did, what came out of it and what I took into the next one. Grid has the quick version. My other projects, including the FPGA work, are further down.
 							</p>
 						</div>
 
@@ -154,7 +156,7 @@ export default function Home() {
 							>
 								<Beat label="The problem">
 									<p>
-										New two-way radio boards get built a handful of times in the NPI lab before mass production moves to the factory in Mexico. Anything missed there gets found later, at volume, where it costs far more. Separately, the camera test line had operators scanning serial numbers and setting up every unit by hand.
+										New two-way radio boards get built a handful of times in the NPI lab before mass production moves to the factory in Mexico. Anything missed there gets found later, at volume, where it costs far more. Separately, testing a security camera took a technician five steps every time: load it, lock the latch, scan its code, enter that into the test system and start the test.
 									</p>
 								</Beat>
 								<Beat label="What I did">
@@ -166,7 +168,7 @@ export default function Home() {
 									</p>
 								</Beat>
 								<Beat label="What came out of it">
-									<p>The fixture took manual serial scanning and per-unit setup off the test line.</p>
+									<p>With the fixture, the technician only loads the camera. It locks, reads the serial number, connects to the test system and starts the test on its own. It’s designed to run up to four cameras at once.</p>
 								</Beat>
 								<Beat label="What I took from it">
 									<p>
@@ -220,50 +222,37 @@ export default function Home() {
 							>
 								<Beat label="The problem">
 									<p>
-										Before a chip can be manufactured, its layout has to pass thousands of foundry design rules. Real designs come back with long reports of violations, and engineers spend days clearing ones that are tedious rather than hard. Lockheed asked our team how much of that work an AI assistant could take on.
+										Before a chip can be manufactured, its layout has to pass thousands of foundry design rules. Real designs come back with long reports of violations, and engineers spend days clearing ones that are tedious rather than hard. That work is part of what the industry calls non-recurring engineering (NRE) cost, and it comes back with every new design. Lockheed asked our team how much of it an AI assistant could take on.
 									</p>
 								</Beat>
 								<Beat label="How it works">
 									<p>
-										FLASH reads a design rule check report, groups the violations, looks up the foundry rule behind each one, explains it with a citation and suggests a fix. It’s built to clear routine violations on its own and hand hard ones to an engineer with the explanation attached.
+										FLASH is an AI assistant that works alongside standard chip design tools to help engineers find design rule errors and correct them. The goal is to take the repetitive work off their plate, so they have more time for the hard problems.
 									</p>
 								</Beat>
 								<Beat label="What I did">
 									<p>
-										I lead the team of six: I run our weekly scrums, keep task owners clear, and lead the weekly check-in with Lockheed’s engineers, where we show progress and confirm requirements. Our early calls were about limits: fixed tools instead of a shell, one codebase that moves between environments by changing a config file, and strict rules on which models are allowed to see design data.
+										I lead the team of six: I run our weekly scrums, keep task owners clear, and lead the weekly check-in with Lockheed’s engineers, where we show progress and confirm requirements. With them, I narrowed a long list of needs to what mattered most to their engineers, and that decided what we built first.
 									</p>
 									<p>
 										On the technical side, I ran an open-source design end to end through the Synopsys flow, from SystemVerilog RTL through synthesis and static timing analysis, to set the power, performance and area baseline we measure against.
 									</p>
 								</Beat>
 								<Beat label="What I’m taking from it so far">
-									<p>The hard part of leading six people hasn’t been the tooling. It’s agreeing on what done means, and finding an approach to a problem nobody has a clean answer to yet. That second part is also what makes it fun. Lockheed owns the work and it’s under NDA, so the details here stay high level.</p>
+									<p>Getting six people to agree on what done means has been harder than I expected. The part I like most is working on a problem nobody has a clean answer to yet.</p>
 								</Beat>
 							</Story>
 
 							<Story
 								{...story("sentry")}
-								figure={
-									<figure className="rounded-[14px] bg-card p-5 sm:p-6" style={{ boxShadow: "0 0 0 1px var(--hairline), var(--shadow-sm)" }}>
-										<p className="font-mono text-[12px] text-ink-3">Field log</p>
-										<ol className="mt-3">
-											{FIELD_LOG.map((entry, i) => (
-												<li key={entry} className={`flex items-center justify-between gap-4 py-3 ${i > 0 ? "border-t rule" : ""}`}>
-													<span className="text-ink-2">{entry}</span>
-													<span className="font-mono text-[12px] text-ink-3">not yet</span>
-												</li>
-											))}
-										</ol>
-									</figure>
-								}
 							>
 								<Beat label="The role">
 									<p>
-										Sentry Operations is a veteran-owned company that takes new technology out of the lab and into operators’ hands. As a UAS Software & Test Engineer, I’ll be the lead engineer for test events and demonstrations of Gambit, build its software-in-the-loop simulation from the start, and help develop new capabilities.
+										Sentry Operations is a veteran-owned company that takes new technology out of the lab and into operators’ hands. I’m the lead engineer for test events and demonstrations of Gambit, its uncrewed aircraft system. I also keep its engineering milestones and schedules with the Head of Products, and I’m building a software-in-the-loop simulation so we can test Gambit before it flies.
 									</p>
 								</Beat>
 								<Beat label="Why it’s the next step">
-									<p>It puts the last three stops together: real hardware, a test plan that has to hold up in front of other people, and owning an event from setup to debrief.</p>
+									<p>It uses what I learned at the last three stops: real hardware, a test plan other people depend on, and running an event from setup to debrief. I started in December 2026, so I’ll add more here as test events happen.</p>
 								</Beat>
 							</Story>
 						</ThreadView>
@@ -273,9 +262,9 @@ export default function Home() {
 				<section aria-labelledby="more" className={`${wrap} border-t rule pt-20 sm:pt-28`}>
 					<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
 						<h2 id="more" className={h2}>
-							Other work
+							Projects
 						</h2>
-						<p className="font-mono text-[12px] text-ink-3">Hackathons, coursework, team, personal and client projects</p>
+						<p className="font-mono text-[12px] text-ink-3">Products, FPGA and hardware, software</p>
 					</div>
 					<article aria-labelledby="aegis" className="mt-8 grid gap-x-12 gap-y-8 rounded-[14px] bg-card p-5 shadow-[0_0_0_1px_var(--hairline),var(--shadow-sm)] sm:p-8 lg:grid-cols-12">
 						<div className="lg:col-span-5">
@@ -285,19 +274,19 @@ export default function Home() {
 							</h3>
 							<ul className="mt-4 flex flex-wrap gap-2" aria-label="Context">
 								<li>
-									<StatusTag status="done" label="Beginner Hack winner" />
+									<StatusTag status="done" label="Best Beginner Hack" />
 								</li>
 								<li className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">Led the team</li>
-								<li className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">Embedded and UI</li>
+								<li className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">Vision model and embedded</li>
 							</ul>
 							<div className="mt-6 grid gap-4 leading-[1.6]">
 								<p>
-									Safety access control for labs and shops. A camera at the door checks for gear like a vest and goggles, and an ESP32 with a keypad and RFID reader handles who you are. Missing gear means the door stays locked.
+									Labs, shops and construction sites count on someone noticing when safety gear is missing. Aegis checks at the door instead. A camera looks for gear like a vest and goggles, and a badge reader and keypad check who you are. If gear is missing, the door stays locked.
 								</p>
 								<p>
-									It was my idea, and I ended up running the team: I split the work, gave each person a piece to own and kept checking in so everything landed before the demo. I also built a lot of it myself, including the ESP32, keypad and RFID side, much of the UI, and the connections that tied the hardware to the vision model.
+									It was my idea, and I ended up running the team: I split the work, gave each person a piece to own and kept checking in so everything landed before the demo. I also trained the vision model on 8,000 images to recognize 17 types of objects, and worked on the ESP32 badge and keypad hardware, the dashboard and the connections between them.
 								</p>
-								<p className="text-ink-2">We built it in a weekend and won the Beginner Hack prize.</p>
+								<p className="text-ink-2">We built it in a weekend and won Best Beginner Hack.</p>
 							</div>
 							<a href="https://github.com/AndrewFesenko/Aegis" target="_blank" rel="noreferrer" className="link mt-5 inline-flex min-h-11 items-center gap-1.5">
 								Code on GitHub
@@ -319,10 +308,108 @@ export default function Home() {
 							))}
 						</div>
 					</article>
-					<div className="mt-16 grid gap-12">
-						{(["Hardware and systems", "Software and AI"] as const).map((group) => (
+					<article aria-labelledby="gwjets" className="mt-6 grid gap-x-12 gap-y-8 rounded-[14px] bg-card p-5 shadow-[0_0_0_1px_var(--hairline),var(--shadow-sm)] sm:p-8 lg:grid-cols-12">
+						<div className="lg:order-2 lg:col-span-5">
+							<p className="font-mono text-[12px] text-ink-3">For private jet buyers · GW Jets</p>
+							<h3 id="gwjets" className="mt-3 scroll-mt-16 font-serif text-[32px] leading-[1.15] tracking-[-0.01em]">
+								Aircraft comparison tools
+							</h3>
+							<ul className="mt-4 flex flex-wrap gap-2" aria-label="Context">
+								<li>
+									<StatusTag status="in progress" />
+								</li>
+								{["Web developer", "JavaScript", "WordPress"].map((t) => (
+									<li key={t} className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">
+										{t}
+									</li>
+								))}
+							</ul>
+							<div className="mt-6 grid gap-4 leading-[1.6]">
+								<p>
+									Buyers can compare about 150 private jets side by side, and see cabin floor plans drawn to size for jets from 9+ manufacturers.
+								</p>
+								<p>
+									I rebuilt and launched the comparison tool, checked its data against manufacturer specs, and designed the cabin page. I also found out why the contact forms had stopped sending and fixed them.
+								</p>
+							</div>
+							<a href="https://gwjets.com" target="_blank" rel="noreferrer" className="link mt-5 inline-flex min-h-11 items-center gap-1.5">
+								gwjets.com
+								<ExternalIcon />
+							</a>
+						</div>
+						<div className="grid grid-cols-2 gap-3 self-start lg:order-1 lg:col-span-7">
+							{[
+								{ src: "/photos/gwjets-floorplan.jpg", w: 1512, h: 945, alt: "Floor plans of the Gulfstream G700 and G650ER drawn to the same scale, with seats, galley and cabin length labeled", cap: "Cabin floor plans, drawn to the same scale", span: "col-span-2" },
+								{ src: "/photos/gwjets-cabin.jpg", w: 1200, h: 750, alt: "Cabin cross sections of the G700 and G650ER with height and width marked and a six-foot line for reference", cap: "Cabin height and width", span: "" },
+								{ src: "/photos/gwjets-compare.jpg", w: 1200, h: 750, alt: "A side-by-side table comparing the HondaJet, PC-24 and Praetor 600", cap: "Specs side by side", span: "" },
+							].map((ph) => (
+								<figure key={ph.src} className={ph.span}>
+									<div className="overflow-hidden rounded-[10px] bg-raised">
+										<Image src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} sizes={ph.span ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 320px, 50vw"} className="photo aspect-[16/10] h-auto w-full object-cover" />
+									</div>
+									<figcaption className="mt-2 font-mono text-[12px] leading-4 text-ink-3">{ph.cap}</figcaption>
+								</figure>
+							))}
+						</div>
+					</article>
+					<article aria-labelledby="budget" className="mt-6 grid gap-x-12 gap-y-8 rounded-[14px] bg-card p-5 shadow-[0_0_0_1px_var(--hairline),var(--shadow-sm)] sm:p-8 lg:grid-cols-12">
+						<div className="lg:col-span-5">
+							<p className="font-mono text-[12px] text-ink-3">Personal product · Built for me</p>
+							<h3 id="budget" className="mt-3 font-serif text-[32px] leading-[1.15] tracking-[-0.01em]">
+								Personal finance app
+							</h3>
+							<ul className="mt-4 flex flex-wrap gap-2" aria-label="Context">
+								<li>
+									<StatusTag status="in progress" />
+								</li>
+								{["Solo", "React", "TypeScript", "Python", "FastAPI"].map((t) => (
+									<li key={t} className="inline-flex h-6 items-center rounded-[4px] bg-raised px-2 font-mono text-[12px] leading-none text-ink-2">
+										{t}
+									</li>
+								))}
+							</ul>
+							<div className="mt-6 grid gap-4 leading-[1.6]">
+								<p>
+									I wanted Monarch’s budgeting and Rocket Money’s subscription tracking in one place, without a monthly fee. I compared both, listed what I’d really use, and built that.
+								</p>
+								<p>
+									I decided what went in and what didn’t, directed the design and took it through eight rounds of changes, with AI-assisted development for the code. My favorite part is Money ahead, which looks five weeks out and shows the day my balance will be lowest.
+								</p>
+								<p>
+									It’s made to run on a Raspberry Pi at home, so the data stays with me. I designed a stand for the Pi too, with five 3D-printed parts made to snap together without screws.
+								</p>
+								<p className="text-ink-2">It runs on sample data today. Real accounts and printing the stand come next.</p>
+							</div>
+						</div>
+						<div className="grid grid-cols-2 gap-3 self-start lg:col-span-7">
+							{[
+								{ src: "/photos/budget-app.jpg", w: 1600, h: 1000, alt: "The finance app on a computer and a phone, showing what’s left to spend this month, account balances and upcoming bills", cap: "The home screen, with made-up numbers", span: "col-span-2" },
+								{ src: "/photos/budget-flow.jpg", w: 1200, h: 697, alt: "A money-flow chart splitting a paycheck into housing, food, transportation, savings and other categories", cap: "Where a paycheck goes", span: "" },
+								{ src: "/photos/budget-stand.jpg", w: 1200, h: 750, alt: "A 3D render of a black ribbed Raspberry Pi stand with walnut-brown sides and a knob on the front", cap: "The Pi stand, a render for now", span: "" },
+							].map((ph) => (
+								<figure key={ph.src} className={ph.span}>
+									<div className="overflow-hidden rounded-[10px] bg-raised">
+										<Image src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} sizes={ph.span ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 320px, 50vw"} className="photo aspect-[16/10] h-auto w-full object-cover" />
+									</div>
+									<figcaption className="mt-2 font-mono text-[12px] leading-4 text-ink-3">{ph.cap}</figcaption>
+								</figure>
+							))}
+						</div>
+					</article>
+					<div id="projects" className="mt-16 grid scroll-mt-10 gap-14">
+						{(["Products I’ve built", "Chips and hardware"] as const).map((group) => (
 							<div key={group}>
-								<h3 className="font-mono text-[12px] text-ink-3">{group}</h3>
+								<h3 className="font-serif text-[24px] leading-[1.2]">{group}</h3>
+								<ul className="mt-5 grid gap-4 md:grid-cols-2">
+									{OTHER_WORK.filter((p) => p.group === group).map((p) => (
+										<ProjectCard key={p.name} project={p} />
+									))}
+								</ul>
+							</div>
+						))}
+						{(["More software"] as const).map((group) => (
+							<div key={group}>
+								<h3 className="font-serif text-[24px] leading-[1.2]">{group}</h3>
 								<ul className="mt-3 border-b rule">
 									{OTHER_WORK.filter((p) => p.group === group).map((p) => {
 										const body = (
@@ -371,8 +458,9 @@ export default function Home() {
 						{EXPERIENCE.map((e, i) => (
 							<li key={e.role} className={`grid gap-1 py-4 sm:grid-cols-8 sm:gap-6 ${i > 0 ? "border-t rule" : ""}`}>
 								<span className="font-medium sm:col-span-3">{e.org}</span>
-								<span className="text-ink-2 sm:col-span-3">{e.role}</span>
+								<span className="sm:col-span-3">{e.role}</span>
 								<span className="font-mono text-[12px] leading-6 text-ink-3 tabular-nums sm:col-span-2 sm:text-right">{e.dates}</span>
+								<span className="leading-[1.6] text-ink-2 sm:col-span-6 sm:-mt-4">{e.result}</span>
 							</li>
 						))}
 					</ol>
@@ -388,7 +476,7 @@ export default function Home() {
 							<p>
 								I got into engineering through my dad. He did metal work, and growing up next to him I learned to weld and use power tools, and found out how much I love building things with my hands. That turned into projects of my own: the PC I built, a car we modified together, and eventually my first PCB.
 							</p>
-							<p>My interest in management came from my mom. Over time I noticed the part I enjoy most is the work around the engineering: deciding what to build, getting a team lined up behind it, and running the test day. What I want next is a role that uses both sides: enough technical depth to know what I’m asking engineers for, and owning the work end to end, from the first idea to the day it ships.</p>
+							<p>My interest in management came from my mom. I still like engineering, but the decisions I care about most are what gets built, who it’s for and what comes first. I’ve been talking with working product managers, and a lot of what they said sounded like me. I want to be the person who knows what I’m asking engineers for, and why.</p>
 							<div className="grid gap-3">
 								<p className="text-ink-2">
 									Outside of work: climbing, running, the gym, PC games and my dog. I also love to travel: going somewhere I’ve never been, trying the food and doing whatever people there do for fun.
@@ -426,7 +514,7 @@ export default function Home() {
 								A product or program role
 							</h2>
 							<p className="mt-4 max-w-[48ch] text-[20px] leading-[1.5] text-[#d9d1c4]">
-								I’m looking for product, technical program and hardware roles after May 2027, where I can own the work end to end. Email is the fastest way to reach me.
+								I’m interested in associate product, technical program and hardware roles after May 2027. If you work in product and want to compare notes, I’d like that too. Email is the fastest way to reach me.
 							</p>
 						</div>
 						<div className="flex flex-col gap-4 lg:col-span-5 lg:items-end lg:justify-end">
